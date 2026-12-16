@@ -34,15 +34,10 @@ export const siteConfig = {
   // Fecha hasta la que se conservan los datos. Revisar con el área legal antes de publicar.
   conservacionHasta: process.env.NEXT_PUBLIC_CONSERVACION_HASTA || "el 31 de diciembre de 2027",
 
-  // Logos oficiales (archivos provistos por UTN FRC en /public/logos). Si un logo es null,
-  // se muestra un espacio reservado.
+  // Logos oficiales (archivos provistos por UTN FRC en /public/logos).
   logos: {
-    utnFrcReducidoBlanco: "/logos/utn-frc-reducido-blanco.png",
-    utnFrcReducidoAzul: "/logos/utn-frc-reducido-azul.png",
-    utnFrcBlanco: "/logos/utn-frc-blanco.png",
     relacionesInternacionalesBlanco: "/logos/relaciones-internacionales-blanco.svg",
     relacionesInternacionalesAzul: "/logos/relaciones-internacionales-azul.svg",
-    misiones: null as string | null, // p. ej. "/logos/misiones-academicas.png"
   },
 };
 

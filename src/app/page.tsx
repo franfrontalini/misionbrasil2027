@@ -4,7 +4,7 @@ import { ConsentBanner } from "@/components/ConsentBanner";
 import { Effects } from "@/components/Effects";
 import { Header } from "@/components/Header";
 import { InterestForm } from "@/components/InterestForm";
-import { LogoSlot } from "@/components/LogoSlot";
+import { LogoFooter } from "@/components/LogoSlot";
 import {
   IconBeca,
   IconBirrete,
@@ -28,7 +28,7 @@ import imgAtardecer from "../../public/img/rio-cristo-atardecer.jpg";
 import imgEstudiantesLab from "../../public/img/estudiantes-laboratorio.jpg";
 import imgRobots from "../../public/img/robots-industriales.jpg";
 import imgLaboratorio from "../../public/img/laboratorio.jpg";
-import imgGrupo from "../../public/img/grupo-estudiantes.jpg";
+import imgEstudiantes from "../../public/img/estudiantes-ingenieria.jpg";
 
 type EstadoInfo = "confirmado" | "previsto" | "a-definir";
 const ETIQUETA: Record<EstadoInfo, string> = { confirmado: "Confirmado", previsto: "Previsto", "a-definir": "A definir" };
@@ -387,7 +387,7 @@ export default function Home() {
         <section className="seccion participar" aria-labelledby="titulo-participar">
           <div className="contenedor participar__grilla">
             <div className="participar__foto" data-reveal>
-              <Image src={imgGrupo} alt="Grupo de estudiantes abrazados mirando el paisaje" fill sizes="(max-width: 900px) 100vw, 45vw" placeholder="blur" />
+              <Image src={imgEstudiantes} alt="Tres estudiantes de ingeniería revisan una notebook junto a un equipo en un laboratorio" fill sizes="(max-width: 900px) 100vw, 45vw" placeholder="blur" />
             </div>
             <div className="participar__texto" data-reveal>
               <p className="eyebrow">¿Quiénes pueden participar?</p>
@@ -493,8 +493,7 @@ export default function Home() {
             <p>Todas las ingenierías</p>
           </div>
           <div className="footer__logos">
-            <LogoSlot tipo="relacionesInternacionales" />
-            <LogoSlot tipo="misiones" />
+            <LogoFooter />
           </div>
           <div className="footer__links">
             {siteConfig.contactoEmail && (
