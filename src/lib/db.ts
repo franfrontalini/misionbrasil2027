@@ -59,6 +59,68 @@ async function llamar<T>(accion: string, extra: Record<string, unknown> = {}): P
   return json;
 }
 
+// Diagnóstico para el panel: dice por qué falla la conexión con la hoja, sin escribir filas.
+// Envía un registro con el consentimiento en false: el script lo rechaza siempre, pero el campo
+// que señala revela si la versión publicada es la actual (acepta las ocho carreras) o una anterior.
+export async function diagnosticoHoja(): Promise<string | null> {
+  if (!appsScript()) {
+    return localPermitido()
+      ? null
+      : "Faltan APPS_SCRIPT_URL o APPS_SCRIPT_SECRET en Vercel (Settings → Environment Variables, entorno Production). Después de cargarlas hay que hacer Redeploy.";
+  }
+  const prueba = {
+    nombre: "Diagnóstico",
+    apellido: "Diagnóstico",
+    email: "diagnostico@example.com",
+    legajo: "DIAG",
+    telefono: "0000000000",
+    carrera: "sistemas",
+    anio_cursada: "1",
+    consentimiento_datos: false,
+  };
+  try {
+    await llamar("registrar", { datos: prueba });
+    return null;
+  } catch (e) {
+    const m = e instanceof Error ? e.message : String(e);
+    if (m.includes("no_autorizado"))
+      return "El script rechaza la clave: APPS_SCRIPT_SECRET en Vercel no coincide con la clave SECRET guardada en el script (Configuración del proyecto → Propiedades del script).";
+    if (m.includes("falta_configurar")) return "La hoja \"Interesados\" no existe: ejecutá la función configurar() desde el editor de Apps Script.";
+    if (m.includes("no es JSON")) return m;
+    if (m.includes("invalido")) return null; // el script respondió con un error de validación: conexión y clave correctas
+    return `Error al conectar con el script: ${m}`;
+  }
+}
+
+async function versionDelScript(): Promise<"actual" | "anterior" | "desconocida"> {
+  const cfg = appsScript();
+  if (!cfg) return "desconocida";
+  const res = await fetch(cfg.url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      secret: cfg.secret,
+      accion: "registrar",
+      datos: { nombre: "D", apellido: "D", email: "diagnostico@example.com", legajo: "DIAG", telefono: "0000000000", carrera: "sistemas", anio_cursada: "1", consentimiento_datos: false },
+    }),
+    redirect: "follow",
+    cache: "no-store",
+    signal: AbortSignal.timeout(20_000),
+  }).catch(() => null);
+  const json = await res?.json().catch(() => null);
+  if (json?.campo === "consentimiento_datos") return "actual";
+  if (json?.campo === "carrera" || json?.campo === "interes_beca") return "anterior";
+  return "desconocida";
+}
+
+export async function estadoConexion(): Promise<string | null> {
+  const problema = await diagnosticoHoja();
+  if (problema) return problema;
+  if ((await versionDelScript()) === "anterior")
+    return "El script publicado es una versión anterior: no acepta las carreras nuevas ni el formulario sin becas. En Apps Script: Implementar → Gestionar implementaciones → ✏️ → Versión: Nueva versión → Implementar. Si en lugar de eso creaste una implementación nueva, la URL cambió: copiala en APPS_SCRIPT_URL de Vercel y hacé Redeploy.";
+  return null;
+}
+
 // ── Archivo local (solo desarrollo) ────────────────────────────────────────────
 // Permite probar la landing sin la hoja. En producción nunca se usa.
 
