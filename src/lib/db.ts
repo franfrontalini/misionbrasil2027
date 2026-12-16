@@ -49,13 +49,13 @@ async function llamar<T>(accion: string, extra: Record<string, unknown> = {}): P
     signal: AbortSignal.timeout(20_000),
   });
   const texto = await res.text();
-  let json: { ok?: boolean; error?: string } & T;
+  let json: { ok?: boolean; error?: string; campo?: string } & T;
   try {
     json = JSON.parse(texto);
   } catch {
     throw new Error(`Apps Script respondió algo que no es JSON (HTTP ${res.status}). ¿Está publicado con acceso "Cualquier persona"?`);
   }
-  if (!json.ok) throw new Error(`Apps Script: ${json.error ?? "error desconocido"}`);
+  if (!json.ok) throw new Error(`Apps Script: ${json.error ?? "error desconocido"}${json.campo ? ` (campo: ${json.campo})` : ""}`);
   return json;
 }
 
