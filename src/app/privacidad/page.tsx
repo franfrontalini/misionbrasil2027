@@ -5,7 +5,7 @@ import "./privacidad.css";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad · Misión Académica Brasil 2027",
-  description: "Cómo tratamos los datos del registro de interesados de la Misión Académica Brasil 2027.",
+  description: "Cómo tratamos los datos de la pre-inscripción de la Misión Académica Brasil 2027.",
   alternates: { canonical: "/privacidad" },
 };
 
@@ -24,7 +24,7 @@ export default function Privacidad() {
         <p className="eyebrow">Protección de datos personales</p>
         <h1>Aviso de privacidad</h1>
         <p className="legal__intro">
-          Este aviso explica qué datos pedimos en el registro de interesados de la Misión Académica Brasil 2027, para qué los
+          Este aviso explica qué datos pedimos en la pre-inscripción de la Misión Académica Brasil 2027, para qué los
           usamos y cómo podés consultarlos, corregirlos o pedir que los eliminemos, de acuerdo con la Ley 25.326 de
           Protección de los Datos Personales.
         </p>
@@ -37,25 +37,23 @@ export default function Privacidad() {
 
         <h2>Qué datos pedimos</h2>
         <p>
-          Nombre, apellido, correo electrónico, legajo UTN, teléfono o WhatsApp, carrera, año de cursada y tu interés en
-          postularte a una beca. También registramos la fecha en que diste tu consentimiento y la fecha de registro. No
+          Nombre, apellido, correo electrónico, legajo UTN, teléfono o WhatsApp, carrera y año de cursada. También registramos la fecha en que diste tu consentimiento y la fecha de registro. No
           pedimos datos de ingresos ni documentación económica en esta instancia.
         </p>
 
         <h2>Para qué los usamos</h2>
         <ul>
-          <li>Gestionar tu manifestación de interés en la Misión Académica Brasil 2027.</li>
-          <li>Enviarte novedades sobre el programa, los costos, las becas y las próximas etapas.</li>
-          <li>Conocer la demanda y las necesidades de apoyo económico para organizar el contingente.</li>
+          <li>Gestionar tu pre-inscripción en la Misión Académica Brasil 2027.</li>
+          <li>Enviarte novedades sobre el programa, los costos, las medias becas y las próximas etapas.</li>
+          <li>Conocer la demanda para organizar el contingente.</li>
         </ul>
         <p>
-          Completar el formulario no implica una inscripción definitiva, una reserva de plaza ni la asignación de una beca.
+          La pre-inscripción no es una inscripción definitiva: no te compromete a pagar ni te asegura un lugar.
         </p>
 
         <h2>Quién accede</h2>
         <p>
-          Solo el equipo organizador autorizado de la Misión, mediante un panel protegido con contraseña. La información sobre
-          becas es confidencial y nunca se publica. No vendemos ni cedemos tus datos a terceros. Los datos se guardan en una
+          Solo el equipo organizador autorizado de la Misión, mediante un panel protegido con contraseña. No vendemos ni cedemos tus datos a terceros. Los datos se guardan en una
           planilla de Google Workspace compartida solo con el equipo organizador; Google actúa como proveedor del servicio.
         </p>
 

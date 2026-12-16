@@ -1,8 +1,8 @@
 # Brasil 2027 · Misión Académica UTN FRC
 
-Landing de la Misión Académica Brasil 2027 para estudiantes de Ingeniería Industrial e Ingeniería Mecánica de UTN Facultad Regional Córdoba, con su registro de interesados y un panel para el equipo organizador.
+Landing de la Misión Académica Brasil 2027 para estudiantes avanzados de Ingeniería Industrial e Ingeniería Mecánica de UTN Facultad Regional Córdoba, con su registro de interesados y un panel para el equipo organizador.
 
-- **Landing** (`/`): las 10 secciones, el formulario de interesados y las preguntas frecuentes.
+- **Landing** (`/`): las 10 secciones, el formulario de pre-inscripción y las preguntas frecuentes.
 - **Aviso de privacidad** (`/privacidad`): redactado según la Ley 25.326.
 - **Panel** (`/admin`): protegido con contraseña. Muestra totales, distribuciones, filtros y búsqueda, el cambio de estado de cada interesado y la exportación a CSV para Excel.
 
@@ -63,6 +63,8 @@ El panel `/admin` lee y cambia estados por el mismo camino.
 ### Columnas de la hoja
 
 `id`, `nombre`, `apellido`, `email`, `legajo`, `telefono`, `carrera`, `anio_cursada`, `interes_beca`, `consentimiento_datos`, `fecha_consentimiento`, `fecha_registro`, `fecha_actualizacion`, `estado`.
+
+La columna `interes_beca` quedó de una versión anterior del formulario. Ya no se completa, pero se mantiene para no correr las columnas de las hojas existentes.
 
 El estado se puede cambiar desde el panel o directamente en la hoja, con el desplegable. No conviene editar a mano la columna `id`, ni agregar o mover columnas.
 

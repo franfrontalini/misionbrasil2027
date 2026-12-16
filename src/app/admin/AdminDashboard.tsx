@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ANIOS, BECAS_CORTO, CARRERAS, ESTADOS, labelDe, type Estado } from "@/lib/config";
+import { ANIOS, CARRERAS, ESTADOS, labelDe, type Estado } from "@/lib/config";
 import type { Interesado } from "@/lib/db";
 
 type Props = { filasIniciales: Interesado[]; error: string | null; modo: string };
@@ -57,7 +57,7 @@ function celdaCsv(v: unknown) {
 }
 
 function exportarCsv(filas: Interesado[]) {
-  const cab = ["Nombre", "Apellido", "Email", "Legajo", "Teléfono", "Carrera", "Año de cursada", "Interés en beca", "Estado", "Fecha de registro", "Fecha de consentimiento", "Última actualización"];
+  const cab = ["Nombre", "Apellido", "Email", "Legajo", "Teléfono", "Carrera", "Año de cursada", "Estado", "Fecha de registro", "Fecha de consentimiento", "Última actualización"];
   const lineas = filas.map((f) =>
     [
       f.nombre,
@@ -67,7 +67,6 @@ function exportarCsv(filas: Interesado[]) {
       f.telefono,
       labelDe(CARRERAS, f.carrera),
       labelDe(ANIOS, f.anio_cursada),
-      BECAS_CORTO[f.interes_beca] ?? f.interes_beca,
       labelDe(ESTADOS, f.estado),
       fecha.format(new Date(f.fecha_registro)),
       fecha.format(new Date(f.fecha_consentimiento)),
@@ -91,7 +90,6 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
   const [q, setQ] = useState("");
   const [carrera, setCarrera] = useState("");
   const [anio, setAnio] = useState("");
-  const [beca, setBeca] = useState("");
   const [estado, setEstado] = useState("");
   const [guardando, setGuardando] = useState<string | null>(null);
   const [aviso, setAviso] = useState("");
@@ -102,15 +100,13 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
       (f) =>
         (!carrera || f.carrera === carrera) &&
         (!anio || f.anio_cursada === anio) &&
-        (!beca || f.interes_beca === beca) &&
         (!estado || f.estado === estado) &&
         (!t || `${f.nombre} ${f.apellido} ${f.email} ${f.legajo} ${f.telefono}`.toLowerCase().includes(t)),
     );
-  }, [filas, q, carrera, anio, beca, estado]);
+  }, [filas, q, carrera, anio, estado]);
 
   const total = filas.length;
-  const solicitanBeca = filas.filter((f) => f.interes_beca !== "no_necesita").length;
-  const hayFiltros = q || carrera || anio || beca || estado;
+  const hayFiltros = q || carrera || anio || estado;
 
   async function cambiarEstado(id: string, nuevo: Estado) {
     const previo = filas.find((f) => f.id === id)?.estado;
@@ -171,15 +167,10 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
             <span className="kpi__label">{c.label}</span>
           </div>
         ))}
-        <div className="panel-card kpi">
-          <span className="kpi__valor">{solicitanBeca}</span>
-          <span className="kpi__label">Interesados en beca</span>
-        </div>
       </section>
 
       <section className="graficos" aria-label="Distribuciones">
         <Barras titulo="Año de cursada" datos={contar(filas, "anio_cursada", ANIOS.map((a) => a.value))} etiquetas={ANIO_CORTO} total={total} />
-        <Barras titulo="Interés en becas" datos={contar(filas, "interes_beca", Object.keys(BECAS_CORTO))} etiquetas={BECAS_CORTO} total={total} />
         <Barras
           titulo="Estado"
           datos={contar(filas, "estado", ESTADOS.map((e) => e.value))}
@@ -226,17 +217,6 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
             </select>
           </label>
           <label className="filtro">
-            <span>Beca</span>
-            <select value={beca} onChange={(e) => setBeca(e.target.value)}>
-              <option value="">Todas</option>
-              {Object.entries(BECAS_CORTO).map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="filtro">
             <span>Estado</span>
             <select value={estado} onChange={(e) => setEstado(e.target.value)}>
               <option value="">Todos</option>
@@ -255,7 +235,6 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
                 setQ("");
                 setCarrera("");
                 setAnio("");
-                setBeca("");
                 setEstado("");
               }}
             >
@@ -277,7 +256,6 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
                 <th scope="col">Contacto</th>
                 <th scope="col">Carrera</th>
                 <th scope="col">Año</th>
-                <th scope="col">Beca</th>
                 <th scope="col">Registro</th>
                 <th scope="col">Estado</th>
               </tr>
@@ -300,9 +278,6 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
                   </td>
                   <td>{CARRERA_CORTA[f.carrera] ?? f.carrera}</td>
                   <td>{ANIO_CORTO[f.anio_cursada] ?? f.anio_cursada}</td>
-                  <td>
-                    <span className={`tag tag--${f.interes_beca}`}>{BECAS_CORTO[f.interes_beca] ?? f.interes_beca}</span>
-                  </td>
                   <td className="mono nowrap">{fecha.format(new Date(f.fecha_registro))}</td>
                   <td>
                     <select

@@ -13,6 +13,8 @@
 
 var HOJA = 'Interesados';
 
+// La columna interes_beca quedó de una versión anterior del formulario: ya no se completa,
+// pero se mantiene para no correr las columnas de las hojas existentes.
 var COLUMNAS = [
   'id', 'nombre', 'apellido', 'email', 'legajo', 'telefono', 'carrera', 'anio_cursada',
   'interes_beca', 'consentimiento_datos', 'fecha_consentimiento', 'fecha_registro',
@@ -22,7 +24,6 @@ var COLUMNAS = [
 var VALORES = {
   carrera: ['industrial', 'mecanica'],
   anio_cursada: ['1', '2', '3', '4', '5', 'completo'],
-  interes_beca: ['completa', 'media', 'ambas', 'no_necesita'],
   estado: ['interesado', 'contactado', 'preinscripto', 'confirmado', 'desistio'],
 };
 
@@ -123,7 +124,7 @@ function registrar(hoja, d) {
   var nuevos = {
     nombre: limpiar(d.nombre), apellido: limpiar(d.apellido), email: email, legajo: legajo,
     telefono: limpiar(d.telefono), carrera: d.carrera, anio_cursada: d.anio_cursada,
-    interes_beca: d.interes_beca, consentimiento_datos: true, fecha_consentimiento: ahora,
+    consentimiento_datos: true, fecha_consentimiento: ahora,
     fecha_actualizacion: ahora,
   };
 
@@ -138,7 +139,7 @@ function registrar(hoja, d) {
   nuevos.id = Utilities.getUuid();
   nuevos.fecha_registro = ahora;
   nuevos.estado = 'interesado';
-  hoja.appendRow(COLUMNAS.map(function (c) { return celda(nuevos[c]); }));
+  hoja.appendRow(COLUMNAS.map(function (c) { return c in nuevos ? celda(nuevos[c]) : ''; }));
   return { ok: true, resultado: 'creado' };
 }
 

@@ -74,11 +74,10 @@ const destinos = [
     alt: "Puente Octávio Frias de Oliveira sobre el río Pinheiros, en São Paulo",
     color: "naranja",
     actividades: [
-      "Visitas a empresas y plantas industriales.",
-      "Encuentros académicos en la Universidad de São Paulo (USP).",
-      "Experiencias de automatización e Industria 4.0 en SENAI.",
-      "Visita a FuturePrint 2027, feria internacional de tecnologías de producción e impresión.",
-      "Recorridos urbanos y culturales.",
+      "Visitas a la industria automotriz.",
+      "Visitas a empresas de logística y retail.",
+      "Visitas a la industria aeroespacial.",
+      "Visitas académicas.",
     ],
   },
   {
@@ -90,11 +89,10 @@ const destinos = [
     alt: "Cristo Redentor con la bahía de Guanabara y el Pan de Azúcar de fondo",
     color: "verde",
     actividades: [
-      "Visita académica a COPPE/UFRJ.",
-      "Centros de investigación, energía e innovación.",
-      "Museu do Amanhã.",
-      "Cristo Redentor y Pan de Azúcar.",
-      "Experiencias culturales e integración grupal.",
+      "Visita al Museu do Amanhã (Museo del Mañana).",
+      "Recorridos turísticos.",
+      "Visitas a industrias de energía e infraestructura.",
+      "Visitas a centros de investigación.",
     ],
   },
 ];
@@ -103,15 +101,15 @@ const numeros = [
   { valor: "10", unidad: "días", texto: "De experiencia internacional.", color: "verde" },
   { valor: "2", unidad: "ciudades", texto: "São Paulo y Río de Janeiro.", color: "naranja" },
   { valor: "6+", unidad: "experiencias", texto: "Académicas, industriales y tecnológicas previstas.", color: "celeste" },
-  { valor: "1", unidad: "comunidad", texto: "Estudiantes de ingeniería con ganas de ir más allá.", color: "magenta" },
+  { valor: "1", unidad: "comunidad", texto: "Estudiantes avanzados de ingeniería con ganas de ir más allá.", color: "magenta" },
 ];
 
 const intereses = ["Producción", "Procesos", "Diseño mecánico", "Automatización", "Gestión", "Innovación"];
 
 const estadosInfo: { e: EstadoInfo; items: string[] }[] = [
-  { e: "confirmado", items: ["Destino: São Paulo y Río de Janeiro", "Fechas: 9 al 18 de julio de 2027", "Carreras: Ingeniería Industrial y Mecánica", "Registro de interesados abierto"] },
-  { e: "previsto", items: ["Visitas industriales y universidades", "Feria FuturePrint 2027 y Museu do Amanhã", "Pago en 6 cuotas", "Becas completas y medias becas"] },
-  { e: "a-definir", items: ["Costos", "Cupos definitivos", "Condiciones de pago", "Criterios de selección", "Programa final de visitas"] },
+  { e: "confirmado", items: ["Destino: São Paulo y Río de Janeiro", "Fechas: 9 al 18 de julio de 2027", "Para estudiantes avanzados de Ingeniería Industrial y Mecánica", "Pre-inscripción abierta"] },
+  { e: "previsto", items: ["Visitas industriales y académicas", "Museu do Amanhã y recorridos turísticos", "Pago en 6 cuotas"] },
+  { e: "a-definir", items: ["Agenda de visitas", "Costos", "Cupos definitivos", "Condiciones de pago", "Criterios de selección", "Medias becas"] },
 ];
 
 const faqs = [
@@ -127,19 +125,19 @@ const faqs = [
   },
   {
     p: "¿Hay becas disponibles?",
-    r: "Se prevé disponer de algunas becas completas y medias becas. La asignación estará sujeta a disponibilidad y criterios que se informarán oportunamente.",
+    r: "La solicitud de medias becas todavía no se encuentra habilitada. Cuando se habilite, vamos a avisar a las personas pre-inscriptas cómo y cuándo solicitarla.",
   },
   {
     p: "¿Necesito hablar portugués?",
     r: "No se establece por el momento un requisito de idioma. Algunas actividades podrían desarrollarse en portugués, con el acompañamiento académico correspondiente según disponibilidad.",
   },
   {
-    p: "¿Completar el formulario me asegura un lugar?",
-    r: "No. El formulario permite manifestar interés. Las condiciones de inscripción definitiva y los cupos se informarán posteriormente.",
+    p: "¿La pre-inscripción me asegura un lugar?",
+    r: "No. La pre-inscripción solo sirve para recibir novedades y declarar tu interés: no te compromete a pagar ni te asegura un lugar. Las condiciones de inscripción definitiva y los cupos se informarán más adelante.",
   },
   {
     p: "¿Las visitas ya están confirmadas?",
-    r: "La agenda está en desarrollo. Las instituciones mencionadas son anfitriones previstos o potenciales, según cada caso.",
+    r: "Todavía no. La agenda está en desarrollo: lo que ves en la página son los tipos de visitas previstas, sujetas a confirmación con las empresas e instituciones anfitrionas.",
   },
 ];
 
@@ -148,7 +146,7 @@ const jsonLd = {
   "@type": "EducationEvent",
   name: "Misión Académica Brasil 2027",
   description:
-    "Viaje académico de 10 días a São Paulo y Río de Janeiro para estudiantes de Ingeniería Industrial e Ingeniería Mecánica de UTN Facultad Regional Córdoba.",
+    "Viaje académico de 10 días a São Paulo y Río de Janeiro para estudiantes avanzados de Ingeniería Industrial e Ingeniería Mecánica de UTN Facultad Regional Córdoba.",
   startDate: "2027-07-09",
   endDate: "2027-07-18",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -184,7 +182,7 @@ export default function Home() {
 
           <div className="hero__contenido contenedor">
             <p className="hero__eyebrow mono">
-              <span className="punto-vivo" aria-hidden="true" /> Convocatoria de interesados abierta
+              <span className="punto-vivo" aria-hidden="true" /> Pre-inscripción abierta
             </p>
             <h1 id="titulo-hero" className="hero__titulo">
               <span className="sr-only">Brasil 2027. </span>
@@ -193,7 +191,7 @@ export default function Home() {
             </h1>
             <p className="hero__bajada">
               10 días para conocer industrias, explorar universidades, descubrir nuevas tecnologías y vivir una experiencia
-              internacional junto a estudiantes de Ingeniería Industrial y Mecánica.
+              internacional junto a estudiantes avanzados de Ingeniería Industrial y Mecánica.
             </p>
 
             <ul className="hero__datos" aria-label="Datos del viaje">
@@ -308,8 +306,8 @@ export default function Home() {
               ))}
             </div>
             <p className="aclaracion" data-reveal>
-              Las visitas técnicas y académicas están sujetas a confirmación con las instituciones anfitrionas. El cronograma
-              podrá ajustarse.
+              La agenda todavía no está definida: estas son las actividades previstas, sujetas a confirmación con las empresas e
+              instituciones anfitrionas.
             </p>
           </div>
         </section>
@@ -339,7 +337,7 @@ export default function Home() {
         <section id="becas" className="seccion becas" aria-labelledby="titulo-becas">
           <div className="contenedor">
             <div className="encabezado encabezado--centro" data-reveal>
-              <p className="eyebrow">Becas y cuotas</p>
+              <p className="eyebrow">Cuotas y becas</p>
               <h2 id="titulo-becas">Queremos que puedas ser parte.</h2>
               <p className="lead">
                 Sabemos que participar en una experiencia internacional requiere planificación. Por eso estamos trabajando en
@@ -366,23 +364,20 @@ export default function Home() {
                   <span className="apoyo__icono">
                     <IconBeca />
                   </span>
-                  <Estado e="previsto" />
+                  <Estado e="a-definir" />
                 </div>
-                <h3>Becas y medias becas</h3>
-                <p>
-                  Estamos trabajando para disponer de algunas becas completas y medias becas que permitan ampliar las
-                  oportunidades de participación.
-                </p>
-                <p>Si necesitás apoyo económico, vas a poder indicarlo en el formulario de interés.</p>
+                <h3>Medias becas</h3>
+                <p>La solicitud de medias becas todavía no se encuentra habilitada.</p>
+                <p>Cuando se habilite, vamos a avisar a las personas pre-inscriptas cómo y cuándo solicitarla.</p>
                 <p className="apoyo__nota">
-                  La cantidad de becas, los criterios de asignación y sus condiciones serán comunicados oportunamente.
+                  La cantidad de medias becas, los criterios de asignación y sus condiciones se comunicarán oportunamente.
                 </p>
               </article>
             </div>
 
             <div className="centrado" data-reveal>
               <a href="#inscripcion" className="btn btn--primario btn--grande" data-cta="becas">
-                Quiero registrarme <IconFlecha />
+                Quiero pre-inscribirme <IconFlecha />
               </a>
             </div>
           </div>
@@ -396,8 +391,8 @@ export default function Home() {
             </div>
             <div className="participar__texto" data-reveal>
               <p className="eyebrow">¿Quiénes pueden participar?</p>
-              <h2 id="titulo-participar">Si estudiás Ingeniería Industrial o Mecánica, esta misión es para vos.</h2>
-              <p>La convocatoria de interesados está dirigida a estudiantes de estas carreras de UTN Facultad Regional Córdoba.</p>
+              <h2 id="titulo-participar">Si estás en la recta final de Ingeniería Industrial o Mecánica, esta misión es para vos.</h2>
+              <p>La convocatoria está dirigida a estudiantes avanzados de estas carreras de UTN Facultad Regional Córdoba.</p>
               <p>No importa si te interesa más…</p>
               <ul className="chips" aria-label="Áreas de interés">
                 {intereses.map((x) => (
@@ -439,18 +434,21 @@ export default function Home() {
         <section id="inscripcion" className="seccion inscripcion" aria-labelledby="titulo-form">
           <div className="contenedor inscripcion__grilla">
             <div className="inscripcion__intro" data-reveal>
-              <p className="eyebrow eyebrow--claro">Registro de interesados</p>
+              <p className="eyebrow eyebrow--claro">Pre-inscripción</p>
               <h2 id="titulo-form">Tu próxima experiencia puede empezar acá.</h2>
               <p>
-                Dejanos tus datos para recibir novedades sobre la Misión Académica Brasil 2027, el programa de actividades,
-                los costos y las posibilidades de becas.
+                Dejanos tus datos para recibir novedades sobre la Misión Académica Brasil 2027, el programa de actividades y
+                los costos.
               </p>
               <ul className="inscripcion__claves">
                 <li>
-                  <IconMas /> No es una inscripción definitiva ni reserva una plaza.
+                  <IconMas /> Solo sirve para recibir novedades y declarar tu interés.
                 </li>
                 <li>
-                  <IconMas /> Si ya te registraste, podés volver a enviarlo para actualizar tus datos.
+                  <IconMas /> No te compromete a pagar ni te asegura un lugar en el viaje.
+                </li>
+                <li>
+                  <IconMas /> Si ya te pre-inscribiste, podés volver a enviarlo para actualizar tus datos.
                 </li>
                 <li>
                   <IconMas /> Tus datos solo los ve el equipo organizador.

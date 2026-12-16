@@ -1349,6 +1349,21 @@ ul {
 }
 
 /* Formulario */
+.form__aviso {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border-radius: var(--radio-m);
+  background: var(--celeste-claro);
+  border-left: 4px solid var(--celeste);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto);
+}
+.form__aviso strong {
+  display: block;
+  color: var(--azul-oscuro);
+  margin-bottom: 2px;
+}
 .form__obligatorios {
   font-size: 14px;
   color: var(--texto-suave);
@@ -1371,8 +1386,7 @@ ul {
   flex-direction: column;
   gap: 6px;
 }
-.campo label,
-.form__becas legend {
+.campo label {
   font-weight: 700;
   font-size: 15px;
   color: var(--azul-oscuro);
@@ -1432,50 +1446,6 @@ ul {
   font-size: 14px;
   color: var(--texto-suave);
 }
-.form__becas {
-  margin: 28px 0 0;
-  padding: 22px 18px;
-  border: 0;
-  border-radius: var(--radio-m);
-  background: var(--celeste-claro);
-}
-.form__becas legend {
-  float: left;
-  width: 100%;
-  font-family: var(--font-titulo);
-  font-size: 18px;
-  margin-bottom: 14px;
-}
-.form__becas[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 2px #c4262e;
-}
-.opciones {
-  clear: both;
-  display: grid;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.opcion {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radio-m);
-  background: #fff;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 1.4;
-  transition: border-color 0.2s;
-}
-.opcion:hover {
-  border-color: var(--celeste);
-}
-.opcion:has(input:checked) {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 1px var(--azul);
-}
-.opcion input,
 .check input {
   flex: none;
   width: 20px;

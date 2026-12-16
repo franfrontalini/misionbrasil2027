@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
-import { ANIOS, BECAS, CARRERAS } from "@/lib/config";
+import { ANIOS, CARRERAS } from "@/lib/config";
 import { track } from "@/lib/analytics";
 import { interesadoSchema, erroresPorCampo, type CampoInteresado } from "@/lib/validation";
 import { IconCheck } from "./Icons";
@@ -12,7 +12,7 @@ type Estado = { tipo: "inicial" } | { tipo: "enviando" } | { tipo: "exito"; actu
 
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
-const ORDEN: CampoInteresado[] = ["nombre", "apellido", "email", "legajo", "telefono", "carrera", "anio_cursada", "interes_beca", "consentimiento_datos"];
+const ORDEN: CampoInteresado[] = ["nombre", "apellido", "email", "legajo", "telefono", "carrera", "anio_cursada", "consentimiento_datos"];
 
 export function InterestForm() {
   const form = useRef<HTMLFormElement>(null);
@@ -46,7 +46,6 @@ export function InterestForm() {
       telefono: String(fd.get("telefono") ?? ""),
       carrera: String(fd.get("carrera") ?? ""),
       anio_cursada: String(fd.get("anio_cursada") ?? ""),
-      interes_beca: String(fd.get("interes_beca") ?? ""),
       consentimiento_datos: fd.get("consentimiento_datos") === "on",
       sitio_web: String(fd.get("sitio_web") ?? ""),
       _turnstile: String(fd.get("cf-turnstile-response") ?? ""),
@@ -105,15 +104,15 @@ export function InterestForm() {
           <IconCheck />
         </span>
         <h3 ref={exitoRef} tabIndex={-1}>
-          ¡Gracias por tu interés!
+          ¡Recibimos tu pre-inscripción!
         </h3>
         <p>
           {estado.actualizado
             ? "Ya teníamos un registro con tu legajo o correo, así que actualizamos tus datos. "
-            : "Recibimos tus datos para la Misión Académica Brasil 2027. "}
-          Te vamos a contactar cuando tengamos novedades sobre el programa, los costos y las próximas etapas.
+            : "Ya estás en la lista de interesados de la Misión Académica Brasil 2027. "}
+          Te vamos a escribir cuando tengamos novedades sobre el programa, los costos y las próximas etapas.
         </p>
-        <p className="form-exito__nota">Recordá que este registro es una manifestación de interés: todavía no implica una plaza reservada.</p>
+        <p className="form-exito__nota">Recordá que la pre-inscripción solo sirve para recibir novedades y declarar tu interés: no te compromete a pagar ni te asegura un lugar.</p>
       </div>
     );
   }
@@ -134,6 +133,10 @@ export function InterestForm() {
 
   return (
     <form ref={form} className="form" noValidate onSubmit={onSubmit} aria-busy={enviando}>
+      <p className="form__aviso">
+        <strong>La pre-inscripción no es una inscripción definitiva.</strong> Completar este formulario solo sirve para recibir
+        novedades y declarar tu interés: no te compromete a pagar ni te asegura un lugar en el viaje.
+      </p>
       <p className="form__obligatorios">Todos los campos son obligatorios.</p>
 
       <div className="form__grilla">
@@ -205,26 +208,6 @@ export function InterestForm() {
         </div>
       </div>
 
-      <fieldset
-        className="form__becas"
-        aria-invalid={errores.interes_beca ? true : undefined}
-        aria-describedby={["becas-ayuda", errores.interes_beca ? "interes_beca-error" : ""].filter(Boolean).join(" ")}
-      >
-        <legend>¿Te gustaría postularte para una beca?</legend>
-        <div className="opciones">
-          {BECAS.map((o) => (
-            <label key={o.value} className="opcion">
-              <input type="radio" name="interes_beca" value={o.value} required onChange={() => validarCampo("interes_beca")} />
-              <span>{o.label}</span>
-            </label>
-          ))}
-        </div>
-        <p className="campo__ayuda" id="becas-ayuda">
-          Esta respuesta nos ayuda a conocer las necesidades de apoyo económico. No constituye una solicitud formal ni garantiza
-          la asignación de una beca.
-        </p>
-        {err("interes_beca")}
-      </fieldset>
 
       {/* Campo trampa para bots: oculto para personas y lectores de pantalla. */}
       <div className="trampa" aria-hidden="true">
@@ -236,7 +219,7 @@ export function InterestForm() {
         <label className="check">
           <input type="checkbox" name="consentimiento_datos" required {...aria("consentimiento_datos")} />
           <span>
-            Autorizo el tratamiento de mis datos para gestionar mi manifestación de interés y recibir comunicaciones relacionadas
+            Autorizo el tratamiento de mis datos para gestionar mi pre-inscripción y recibir comunicaciones relacionadas
             con la Misión Académica Brasil 2027. <a href="/privacidad" target="_blank" rel="noopener">Leer el aviso de privacidad</a>
           </span>
         </label>
@@ -257,7 +240,7 @@ export function InterestForm() {
               <span className="spinner" aria-hidden="true" /> Enviando…
             </>
           ) : (
-            "Quiero ser parte de Brasil 2027"
+            "Enviar pre-inscripción"
           )}
         </button>
         <div aria-live="polite" className="form__estado">

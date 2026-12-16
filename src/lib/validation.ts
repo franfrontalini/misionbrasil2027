@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ANIOS, BECAS, CARRERAS } from "./config";
+import { ANIOS, CARRERAS } from "./config";
 
 const valores = <T extends readonly { value: string }[]>(l: T) =>
   l.map((o) => o.value) as [T[number]["value"], ...T[number]["value"][]];
@@ -30,7 +30,6 @@ export const interesadoSchema = z.object({
     .refine((v) => v.replace(/\D/g, "").length >= 8, "Ingresá el número con código de área (ej.: 351 555 1234)."),
   carrera: z.enum(valores(CARRERAS), { errorMap: () => ({ message: "Elegí tu carrera." }) }),
   anio_cursada: z.enum(valores(ANIOS), { errorMap: () => ({ message: "Elegí tu año de cursada." }) }),
-  interes_beca: z.enum(valores(BECAS), { errorMap: () => ({ message: "Elegí una opción." }) }),
   consentimiento_datos: z.literal(true, {
     errorMap: () => ({ message: "Necesitamos tu autorización para guardar tus datos." }),
   }),

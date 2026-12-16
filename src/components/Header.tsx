@@ -7,9 +7,9 @@ import { LogoHeader } from "./LogoSlot";
 const enlaces = [
   { href: "#mision", label: "La misión" },
   { href: "#destinos", label: "Destinos" },
-  { href: "#becas", label: "Becas y cuotas" },
+  { href: "#becas", label: "Cuotas y becas" },
   { href: "#preguntas", label: "Preguntas frecuentes" },
-  { href: "#inscripcion", label: "Inscripción" },
+  { href: "#inscripcion", label: "Pre-inscripción" },
 ];
 
 export function Header() {
@@ -57,7 +57,7 @@ export function Header() {
         </nav>
 
         <a href="#inscripcion" className="btn btn--primario btn--chico header__cta" data-cta="header">
-          Inscripción
+          Pre-inscripción
         </a>
 
         <button

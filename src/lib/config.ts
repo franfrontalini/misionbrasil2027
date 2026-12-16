@@ -58,20 +58,6 @@ export const ANIOS = [
   { value: "completo", label: "Cursado completo / finalizando la carrera" },
 ] as const;
 
-export const BECAS = [
-  { value: "completa", label: "Sí, me gustaría postularme a una beca completa." },
-  { value: "media", label: "Sí, me gustaría postularme a una media beca." },
-  { value: "ambas", label: "Me interesan ambas posibilidades." },
-  { value: "no_necesita", label: "No necesito una beca para participar." },
-] as const;
-
-export const BECAS_CORTO: Record<string, string> = {
-  completa: "Beca completa",
-  media: "Media beca",
-  ambas: "Ambas",
-  no_necesita: "No necesita",
-};
-
 export const ESTADOS = [
   { value: "interesado", label: "Interesado" },
   { value: "contactado", label: "Contactado" },
@@ -82,7 +68,6 @@ export const ESTADOS = [
 
 export type Carrera = (typeof CARRERAS)[number]["value"];
 export type Anio = (typeof ANIOS)[number]["value"];
-export type Beca = (typeof BECAS)[number]["value"];
 export type Estado = (typeof ESTADOS)[number]["value"];
 
 export function labelDe<T extends { value: string; label: string }>(lista: readonly T[], value: string) {

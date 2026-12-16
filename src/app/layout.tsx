@@ -18,7 +18,7 @@ import "@fontsource/crimson-pro/latin-400-italic.css";
 import "./globals.css";
 
 const descripcion =
-  "10 días en São Paulo y Río de Janeiro para conocer industrias, universidades y tecnología. Convocatoria de interesados abierta para estudiantes de Ingeniería Industrial y Mecánica de UTN Córdoba.";
+  "10 días en São Paulo y Río de Janeiro para conocer industrias, universidades y tecnología. Pre-inscripción abierta para estudiantes avanzados de Ingeniería Industrial y Mecánica de UTN Córdoba.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

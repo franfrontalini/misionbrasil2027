@@ -14,7 +14,6 @@ export type Interesado = {
   telefono: string;
   carrera: string;
   anio_cursada: string;
-  interes_beca: string;
   consentimiento_datos: boolean;
   fecha_consentimiento: string;
   fecha_registro: string;
