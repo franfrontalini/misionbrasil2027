@@ -14,8 +14,21 @@ export function LogoHeader() {
   );
 }
 
-// Logos del footer: isologotipo extendido en blanco y espacio para el del programa.
-export function LogoSlot({ tipo }: { tipo: "utnFrc" | "misiones" }) {
+// Logos del footer: Relaciones Internacionales UTN FRC (incluye el isologotipo), el UTN FRC
+// extendido y el espacio para el del programa. Todos en blanco sobre el azul oscuro.
+export function LogoSlot({ tipo }: { tipo: "utnFrc" | "relacionesInternacionales" | "misiones" }) {
+  if (tipo === "relacionesInternacionales") {
+    return (
+      <Image
+        src={logos.relacionesInternacionalesBlanco}
+        alt="Relaciones Internacionales, UTN Facultad Regional Córdoba"
+        width={400}
+        height={88}
+        className="logo-footer logo-footer--rrii"
+        unoptimized
+      />
+    );
+  }
   if (tipo === "utnFrc") {
     return <Image src={logos.utnFrcBlanco} alt="UTN Facultad Regional Córdoba" width={2000} height={676} className="logo-footer" />;
   }

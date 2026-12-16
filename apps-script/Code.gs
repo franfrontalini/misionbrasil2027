@@ -22,7 +22,7 @@ var COLUMNAS = [
 ];
 
 var VALORES = {
-  carrera: ['industrial', 'mecanica'],
+  carrera: ['civil', 'electrica', 'electronica', 'industrial', 'mecanica', 'metalurgica', 'quimica', 'sistemas'],
   anio_cursada: ['1', '2', '3', '4', '5', 'completo'],
   estado: ['interesado', 'contactado', 'preinscripto', 'confirmado', 'desistio'],
 };

@@ -7,7 +7,7 @@ import { LogoHeader } from "./LogoSlot";
 const enlaces = [
   { href: "#mision", label: "La misión" },
   { href: "#destinos", label: "Destinos" },
-  { href: "#becas", label: "Cuotas y becas" },
+  { href: "#becas", label: "Valor y becas" },
   { href: "#preguntas", label: "Preguntas frecuentes" },
   { href: "#inscripcion", label: "Pre-inscripción" },
 ];

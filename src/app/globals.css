@@ -227,6 +227,39 @@ ul {
   justify-content: center;
 }
 
+.precio {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  padding: 18px 36px 20px;
+  border-radius: var(--radio-l);
+  background: var(--azul-oscuro);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--celeste-claro);
+}
+.precio__label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+.precio__monto {
+  font-family: var(--font-titulo);
+  font-weight: 900;
+  font-size: clamp(44px, 7vw, 64px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.precio__moneda {
+  font-size: 0.45em;
+  font-weight: 700;
+  color: var(--naranja);
+  vertical-align: 0.6em;
+  margin-right: 2px;
+}
+
 .centrado {
   display: flex;
   justify-content: center;
@@ -475,6 +508,9 @@ ul {
 .logo-footer {
   width: 220px;
   height: auto;
+}
+.logo-footer--rrii {
+  width: min(100%, 300px);
 }
 
 /* ─── 1 · Hero ────────────────────────────────────────────────────────────── */
@@ -1245,34 +1281,6 @@ ul {
   }
   .participar__foto {
     aspect-ratio: 4 / 5;
-  }
-}
-
-/* ─── Estado de la información ────────────────────────────────────────────── */
-.info__grilla {
-  display: grid;
-  gap: 16px;
-}
-.info__col {
-  padding: 24px;
-  border-radius: var(--radio-l);
-  background: var(--gris-claro);
-  border: 1px solid var(--gris);
-}
-.info__col ul {
-  margin-top: 16px;
-}
-.info__col li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--gris);
-  font-size: 16px;
-}
-.info__col li:last-child {
-  border: 0;
-}
-@media (min-width: 900px) {
-  .info__grilla {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 

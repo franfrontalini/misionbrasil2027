@@ -8,7 +8,16 @@ import type { Interesado } from "@/lib/db";
 type Props = { filasIniciales: Interesado[]; error: string | null; modo: string };
 
 const ANIO_CORTO: Record<string, string> = { "1": "1.º", "2": "2.º", "3": "3.º", "4": "4.º", "5": "5.º", completo: "Completo" };
-const CARRERA_CORTA: Record<string, string> = { industrial: "Industrial", mecanica: "Mecánica" };
+const CARRERA_CORTA: Record<string, string> = {
+  civil: "Civil",
+  electrica: "Eléctrica",
+  electronica: "Electrónica",
+  industrial: "Industrial",
+  mecanica: "Mecánica",
+  metalurgica: "Metalúrgica",
+  quimica: "Química",
+  sistemas: "Sistemas",
+};
 
 // Link de WhatsApp: los números argentinos sin código de país se completan con 54 9.
 function whatsapp(tel: string) {
@@ -106,6 +115,8 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
   }, [filas, q, carrera, anio, estado]);
 
   const total = filas.length;
+  const hace7dias = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const ultimaSemana = filas.filter((f) => new Date(f.fecha_registro).getTime() >= hace7dias).length;
   const hayFiltros = q || carrera || anio || estado;
 
   async function cambiarEstado(id: string, nuevo: Estado) {
@@ -161,15 +172,18 @@ export function AdminDashboard({ filasIniciales, error, modo }: Props) {
           <span className="kpi__valor">{total}</span>
           <span className="kpi__label">Interesados en total</span>
         </div>
-        {CARRERAS.map((c) => (
-          <div key={c.value} className="panel-card kpi">
-            <span className="kpi__valor">{filas.filter((f) => f.carrera === c.value).length}</span>
-            <span className="kpi__label">{c.label}</span>
-          </div>
-        ))}
+        <div className="panel-card kpi">
+          <span className="kpi__valor">{ultimaSemana}</span>
+          <span className="kpi__label">En los últimos 7 días</span>
+        </div>
+        <div className="panel-card kpi">
+          <span className="kpi__valor">{filas.filter((f) => f.estado === "confirmado").length}</span>
+          <span className="kpi__label">Confirmados</span>
+        </div>
       </section>
 
       <section className="graficos" aria-label="Distribuciones">
+        <Barras titulo="Carrera" datos={contar(filas, "carrera", CARRERAS.map((c) => c.value))} etiquetas={CARRERA_CORTA} total={total} />
         <Barras titulo="Año de cursada" datos={contar(filas, "anio_cursada", ANIOS.map((a) => a.value))} etiquetas={ANIO_CORTO} total={total} />
         <Barras
           titulo="Estado"

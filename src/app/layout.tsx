@@ -18,13 +18,13 @@ import "@fontsource/crimson-pro/latin-400-italic.css";
 import "./globals.css";
 
 const descripcion =
-  "10 días en São Paulo y Río de Janeiro para conocer industrias, universidades y tecnología. Pre-inscripción abierta para estudiantes avanzados de Ingeniería Industrial y Mecánica de UTN Córdoba.";
+  "10 días en São Paulo y Río de Janeiro para conocer industrias, universidades y tecnología. Pre-inscripción abierta para estudiantes avanzados de todas las ingenierías de UTN Córdoba.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: "Brasil 2027 · Misión Académica UTN FRC",
   description: descripcion,
-  keywords: ["Misión Académica", "Brasil 2027", "UTN FRC", "Ingeniería Industrial", "Ingeniería Mecánica", "São Paulo", "Río de Janeiro"],
+  keywords: ["Misión Académica", "Brasil 2027", "UTN FRC", "Ingeniería", "Relaciones Internacionales", "São Paulo", "Río de Janeiro"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

@@ -22,7 +22,7 @@ function urlDelSitio() {
 export const siteConfig = {
   nombre: "Misión Académica Brasil 2027",
   institucion: "UTN Facultad Regional Córdoba",
-  carreras: "Ingeniería Industrial e Ingeniería Mecánica",
+  carreras: "Todas las ingenierías",
   url: urlDelSitio(),
 
   // Correo de contacto del equipo organizador (configurable por variable de entorno).
@@ -40,13 +40,21 @@ export const siteConfig = {
     utnFrcReducidoBlanco: "/logos/utn-frc-reducido-blanco.png",
     utnFrcReducidoAzul: "/logos/utn-frc-reducido-azul.png",
     utnFrcBlanco: "/logos/utn-frc-blanco.png",
+    relacionesInternacionalesBlanco: "/logos/relaciones-internacionales-blanco.svg",
+    relacionesInternacionalesAzul: "/logos/relaciones-internacionales-azul.svg",
     misiones: null as string | null, // p. ej. "/logos/misiones-academicas.png"
   },
 };
 
 export const CARRERAS = [
+  { value: "civil", label: "Ingeniería Civil" },
+  { value: "electrica", label: "Ingeniería Eléctrica" },
+  { value: "electronica", label: "Ingeniería Electrónica" },
   { value: "industrial", label: "Ingeniería Industrial" },
   { value: "mecanica", label: "Ingeniería Mecánica" },
+  { value: "metalurgica", label: "Ingeniería Metalúrgica" },
+  { value: "quimica", label: "Ingeniería Química" },
+  { value: "sistemas", label: "Ingeniería en Sistemas de Información" },
 ] as const;
 
 export const ANIOS = [

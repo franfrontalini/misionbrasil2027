@@ -104,20 +104,14 @@ const numeros = [
   { valor: "1", unidad: "comunidad", texto: "Estudiantes avanzados de ingeniería con ganas de ir más allá.", color: "magenta" },
 ];
 
-const intereses = ["Producción", "Procesos", "Diseño mecánico", "Automatización", "Gestión", "Innovación"];
-
-const estadosInfo: { e: EstadoInfo; items: string[] }[] = [
-  { e: "confirmado", items: ["Destino: São Paulo y Río de Janeiro", "Fechas: 9 al 18 de julio de 2027", "Para estudiantes avanzados de Ingeniería Industrial y Mecánica", "Pre-inscripción abierta"] },
-  { e: "previsto", items: ["Visitas industriales y académicas", "Museu do Amanhã y recorridos turísticos", "Pago en 6 cuotas"] },
-  { e: "a-definir", items: ["Agenda de visitas", "Costos", "Cupos definitivos", "Condiciones de pago", "Criterios de selección", "Medias becas"] },
-];
+const carreras = ["Civil", "Eléctrica", "Electrónica", "Industrial", "Mecánica", "Metalúrgica", "Química", "Sistemas de Información"];
 
 const faqs = [
   { p: "¿Cuándo se realiza el viaje?", r: "Del viernes 9 al domingo 18 de julio de 2027." },
   { p: "¿Qué ciudades vamos a visitar?", r: "São Paulo y Río de Janeiro, Brasil." },
   {
     p: "¿Cuánto cuesta participar?",
-    r: "El presupuesto definitivo está en elaboración. Las personas registradas recibirán información cuando estén definidos los costos.",
+    r: "El valor del viaje es de USD 1.950. El detalle de lo que incluye y las condiciones de pago se informarán a las personas pre-inscriptas.",
   },
   {
     p: "¿Se puede pagar en cuotas?",
@@ -146,7 +140,7 @@ const jsonLd = {
   "@type": "EducationEvent",
   name: "Misión Académica Brasil 2027",
   description:
-    "Viaje académico de 10 días a São Paulo y Río de Janeiro para estudiantes avanzados de Ingeniería Industrial e Ingeniería Mecánica de UTN Facultad Regional Córdoba.",
+    "Viaje académico de 10 días a São Paulo y Río de Janeiro para estudiantes avanzados de todas las ingenierías de UTN Facultad Regional Córdoba.",
   startDate: "2027-07-09",
   endDate: "2027-07-18",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -191,7 +185,7 @@ export default function Home() {
             </h1>
             <p className="hero__bajada">
               10 días para conocer industrias, explorar universidades, descubrir nuevas tecnologías y vivir una experiencia
-              internacional junto a estudiantes avanzados de Ingeniería Industrial y Mecánica.
+              internacional junto a estudiantes avanzados de todas las ingenierías de UTN Córdoba.
             </p>
 
             <ul className="hero__datos" aria-label="Datos del viaje">
@@ -205,7 +199,7 @@ export default function Home() {
               </li>
               <li>
                 <IconEngranaje />
-                Ingeniería Industrial y Mecánica
+                Todas las ingenierías
               </li>
               <li>
                 <IconBirrete />
@@ -337,11 +331,17 @@ export default function Home() {
         <section id="becas" className="seccion becas" aria-labelledby="titulo-becas">
           <div className="contenedor">
             <div className="encabezado encabezado--centro" data-reveal>
-              <p className="eyebrow">Cuotas y becas</p>
+              <p className="eyebrow">Valor, cuotas y becas</p>
               <h2 id="titulo-becas">Queremos que puedas ser parte.</h2>
               <p className="lead">
                 Sabemos que participar en una experiencia internacional requiere planificación. Por eso estamos trabajando en
                 alternativas para facilitar el acceso a la misión.
+              </p>
+              <p className="precio">
+                <span className="precio__label mono">Valor del viaje</span>
+                <span className="precio__monto">
+                  <span className="precio__moneda">USD</span> 1.950
+                </span>
               </p>
             </div>
 
@@ -356,7 +356,7 @@ export default function Home() {
                 <h3>Pago en 6 cuotas</h3>
                 <p>Está previsto ofrecer la posibilidad de abonar el viaje en 6 cuotas, comenzando en enero o febrero de 2027.</p>
                 <p className="apoyo__nota">
-                  Los montos, condiciones, vencimientos y modalidad de pago se informarán una vez definido el presupuesto.
+                  El monto de cada cuota, los vencimientos y la modalidad de pago se informarán próximamente.
                 </p>
               </article>
               <article className="apoyo apoyo--magenta" data-reveal style={{ transitionDelay: "90ms" }}>
@@ -391,11 +391,10 @@ export default function Home() {
             </div>
             <div className="participar__texto" data-reveal>
               <p className="eyebrow">¿Quiénes pueden participar?</p>
-              <h2 id="titulo-participar">Si estás en la recta final de Ingeniería Industrial o Mecánica, esta misión es para vos.</h2>
-              <p>La convocatoria está dirigida a estudiantes avanzados de estas carreras de UTN Facultad Regional Córdoba.</p>
-              <p>No importa si te interesa más…</p>
-              <ul className="chips" aria-label="Áreas de interés">
-                {intereses.map((x) => (
+              <h2 id="titulo-participar">Si estás en la recta final de tu ingeniería, esta misión es para vos.</h2>
+              <p>La convocatoria está dirigida a estudiantes avanzados de todas las ingenierías de UTN Facultad Regional Córdoba:</p>
+              <ul className="chips" aria-label="Carreras">
+                {carreras.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
@@ -408,28 +407,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Estado de la información ──────────────────────── */}
-        <section className="seccion seccion--compacta info" aria-labelledby="titulo-info">
-          <div className="contenedor">
-            <div className="encabezado" data-reveal>
-              <p className="eyebrow">Transparencia</p>
-              <h2 id="titulo-info">Qué está confirmado y qué estamos definiendo.</h2>
-            </div>
-            <div className="info__grilla">
-              {estadosInfo.map(({ e, items }, i) => (
-                <div key={e} className={`info__col info__col--${e}`} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
-                  <Estado e={e} />
-                  <ul>
-                    {items.map((it) => (
-                      <li key={it}>{it}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 7 · Formulario ────────────────────────────────── */}
         <section id="inscripcion" className="seccion inscripcion" aria-labelledby="titulo-form">
           <div className="contenedor inscripcion__grilla">
@@ -438,7 +415,7 @@ export default function Home() {
               <h2 id="titulo-form">Tu próxima experiencia puede empezar acá.</h2>
               <p>
                 Dejanos tus datos para recibir novedades sobre la Misión Académica Brasil 2027, el programa de actividades y
-                los costos.
+                las condiciones de pago.
               </p>
               <ul className="inscripcion__claves">
                 <li>
@@ -513,10 +490,10 @@ export default function Home() {
           <div className="footer__marca">
             <p className="footer__titulo">Misión Académica Brasil 2027</p>
             <p>UTN Facultad Regional Córdoba</p>
-            <p>Ingeniería Industrial e Ingeniería Mecánica</p>
+            <p>Todas las ingenierías</p>
           </div>
           <div className="footer__logos">
-            <LogoSlot tipo="utnFrc" />
+            <LogoSlot tipo="relacionesInternacionales" />
             <LogoSlot tipo="misiones" />
           </div>
           <div className="footer__links">
@@ -525,7 +502,7 @@ export default function Home() {
             )}
             <a href="/privacidad">Aviso de privacidad</a>
             <a href="#inscripcion" data-cta="footer">
-              Registrarme como interesado
+              Pre-inscribirme
             </a>
           </div>
         </div>

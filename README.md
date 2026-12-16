@@ -1,6 +1,6 @@
 # Brasil 2027 · Misión Académica UTN FRC
 
-Landing de la Misión Académica Brasil 2027 para estudiantes avanzados de Ingeniería Industrial e Ingeniería Mecánica de UTN Facultad Regional Córdoba, con su registro de interesados y un panel para el equipo organizador.
+Landing de la Misión Académica Brasil 2027 para estudiantes avanzados de todas las ingenierías de UTN Facultad Regional Córdoba, con su registro de interesados y un panel para el equipo organizador.
 
 - **Landing** (`/`): las 10 secciones, el formulario de pre-inscripción y las preguntas frecuentes.
 - **Aviso de privacidad** (`/privacidad`): redactado según la Ley 25.326.
