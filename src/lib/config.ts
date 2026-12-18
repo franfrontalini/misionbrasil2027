@@ -26,10 +26,10 @@ export const siteConfig = {
   url: urlDelSitio(),
 
   // Correo de contacto del equipo organizador (configurable por variable de entorno).
-  contactoEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
+  contactoEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "internacionales@frc.utn.edu.ar",
 
   // Área o persona responsable del tratamiento de los datos, tal como figurará en el aviso de privacidad.
-  responsableDatos: process.env.NEXT_PUBLIC_RESPONSABLE_DATOS || null,
+  responsableDatos: process.env.NEXT_PUBLIC_RESPONSABLE_DATOS || "Dirección de Relaciones Internacionales",
 
   // Fecha hasta la que se conservan los datos. Revisar con el área legal antes de publicar.
   conservacionHasta: process.env.NEXT_PUBLIC_CONSERVACION_HASTA || "el 31 de diciembre de 2027",

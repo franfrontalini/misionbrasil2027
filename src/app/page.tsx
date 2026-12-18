@@ -107,11 +107,11 @@ const numeros = [
 const carreras = ["Civil", "Eléctrica", "Electrónica", "Industrial", "Mecánica", "Metalúrgica", "Química", "Sistemas de Información"];
 
 const faqs = [
-  { p: "¿Cuándo se realiza el viaje?", r: "Del viernes 9 al domingo 18 de julio de 2027." },
+  { p: "¿Cuándo se realiza el viaje?", r: "Del lunes 19 al miércoles 28 de julio de 2027." },
   { p: "¿Qué ciudades vamos a visitar?", r: "São Paulo y Río de Janeiro, Brasil." },
   {
     p: "¿Cuánto cuesta participar?",
-    r: "El valor del viaje es de USD 1.950. El detalle de lo que incluye y las condiciones de pago se informarán a las personas pre-inscriptas.",
+    r: "El valor estimado es de USD 1.950 por persona en habitación doble compartida, sujeto a confirmación. Incluye vuelos, hotel con desayuno, traslados y asistencia al viajero. No incluye almuerzos, cenas, entradas ni equipaje despachado.",
   },
   {
     p: "¿Se puede pagar en cuotas?",
@@ -141,8 +141,8 @@ const jsonLd = {
   name: "Misión Académica Brasil 2027",
   description:
     "Viaje académico de 10 días a São Paulo y Río de Janeiro para estudiantes avanzados de todas las ingenierías de UTN Facultad Regional Córdoba.",
-  startDate: "2027-07-09",
-  endDate: "2027-07-18",
+  startDate: "2027-07-19",
+  endDate: "2027-07-28",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   location: [
     { "@type": "Place", name: "São Paulo", address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressCountry: "BR" } },
@@ -191,7 +191,7 @@ export default function Home() {
             <ul className="hero__datos" aria-label="Datos del viaje">
               <li>
                 <IconCalendario />
-                Del 9 al 18 de julio de 2027
+                Del 19 al 28 de julio de 2027
               </li>
               <li>
                 <IconPin />
@@ -343,6 +343,10 @@ export default function Home() {
                   <span className="precio__moneda">USD</span> 1.950
                 </span>
               </p>
+              <p className="precio__detalle">
+                Valor estimado por persona en habitación doble compartida, sujeto a confirmación. Incluye vuelos, hotel con
+                desayuno, traslados y asistencia al viajero. No incluye almuerzos, cenas, entradas ni equipaje despachado.
+              </p>
             </div>
 
             <div className="becas__grilla">
@@ -398,6 +402,9 @@ export default function Home() {
                   <li key={x}>{x}</li>
                 ))}
               </ul>
+              <p>
+                <strong>El cupo es limitado.</strong> Los criterios de selección se informarán a las personas pre-inscriptas.
+              </p>
               <p className="cita">Lo importante es que tengas curiosidad por conocer cómo se hace ingeniería en otros contextos.</p>
               <p className="aclaracion aclaracion--izq">
                 Esta primera convocatoria nos ayudará a conocer la demanda y avanzar en la organización. Las condiciones
@@ -497,7 +504,9 @@ export default function Home() {
           </div>
           <div className="footer__links">
             {siteConfig.contactoEmail && (
-              <a href={`mailto:${siteConfig.contactoEmail}`}>{siteConfig.contactoEmail}</a>
+              <p className="footer__contacto">
+                Consultas: <a href={`mailto:${siteConfig.contactoEmail}`}>{siteConfig.contactoEmail}</a>
+              </p>
             )}
             <a href="/privacidad">Aviso de privacidad</a>
             <a href="#inscripcion" data-cta="footer">

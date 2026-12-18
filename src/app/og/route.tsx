@@ -7,9 +7,9 @@ import { letteringSvg } from "@/lib/lettering";
 export const runtime = "nodejs";
 
 // Generador de la imagen para compartir (WhatsApp, Instagram, redes).
-// La landing usa la versión estática /og-brasil-2027.jpg, más liviana. Si cambia el diseño:
+// La landing usa la versión estática /og-brasil-2027-v2.jpg, más liviana. Si cambia el diseño:
 //   npm run og
-// (regenera public/og-brasil-2027.jpg a partir de esta ruta con el servidor de desarrollo corriendo).
+// (regenera public/og-brasil-2027-v2.jpg a partir de esta ruta con el servidor de desarrollo corriendo).
 export async function GET() {
   const foto = await readFile(path.join(process.cwd(), "public/img/rio-pan-de-azucar.jpg"));
   const fotoSrc = `data:image/jpeg;base64,${foto.toString("base64")}`;
@@ -37,7 +37,7 @@ export async function GET() {
           <img src={titulo} alt="" width={600} height={341} />
           <div style={{ display: "flex", color: "#fff", fontSize: 44, fontWeight: 800 }}>La ingeniería no tiene fronteras.</div>
           <div style={{ display: "flex", color: "rgba(255,255,255,0.88)", fontSize: 26 }}>
-            9 al 18 de julio de 2027 · São Paulo + Río de Janeiro
+            19 al 28 de julio de 2027 · São Paulo + Río de Janeiro
           </div>
         </div>
       </div>

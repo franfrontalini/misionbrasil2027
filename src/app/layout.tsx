@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     title: "Brasil 2027 · La ingeniería no tiene fronteras",
     description: descripcion,
     url: "/",
-    images: [{ url: "/og-brasil-2027.jpg", width: 1200, height: 630, alt: "Brasil 2027 · La ingeniería no tiene fronteras" }],
+    images: [{ url: "/og-brasil-2027-v2.jpg", width: 1200, height: 630, alt: "Brasil 2027 · La ingeniería no tiene fronteras" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Brasil 2027 · La ingeniería no tiene fronteras",
     description: descripcion,
-    images: ["/og-brasil-2027.jpg"],
+    images: ["/og-brasil-2027-v2.jpg"],
   },
 };
 

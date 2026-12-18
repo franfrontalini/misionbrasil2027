@@ -121,7 +121,7 @@ Si `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` está definido, aparece un aviso de consentimi
 
 ## Compartir (Open Graph)
 
-La imagen de portada es `public/og-brasil-2027.jpg` (1200×630). Si cambia el título o la foto, regenerala con el servidor de desarrollo corriendo:
+La imagen de portada es `public/og-brasil-2027-v2.jpg` (1200×630). Si cambia el título o la foto, regenerala con el servidor de desarrollo corriendo:
 
 ```bash
 npm run og

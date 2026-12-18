@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "og": "curl -sf http://localhost:3000/og -o /tmp/og-brasil-2027.png && sips -s format jpeg -s formatOptions 82 /tmp/og-brasil-2027.png --out public/og-brasil-2027.jpg >/dev/null && echo 'public/og-brasil-2027.jpg actualizado'"
+    "og": "curl -sf http://localhost:3000/og -o /tmp/og-brasil-2027.png && sips -s format jpeg -s formatOptions 82 /tmp/og-brasil-2027.png --out public/og-brasil-2027-v2.jpg >/dev/null && echo 'public/og-brasil-2027-v2.jpg actualizado'"
   },
   "dependencies": {
     "@fontsource/barlow": "5.1.0",
