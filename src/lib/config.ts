@@ -53,8 +53,6 @@ export const CARRERAS = [
 ] as const;
 
 export const ANIOS = [
-  { value: "1", label: "1.º año" },
-  { value: "2", label: "2.º año" },
   { value: "3", label: "3.º año" },
   { value: "4", label: "4.º año" },
   { value: "5", label: "5.º año" },

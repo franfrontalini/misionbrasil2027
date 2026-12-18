@@ -122,6 +122,10 @@ const faqs = [
     r: "La solicitud de medias becas todavía no se encuentra habilitada. Cuando se habilite, vamos a avisar a las personas pre-inscriptas cómo y cuándo solicitarla.",
   },
   {
+    p: "¿Desde qué año puedo pre-inscribirme?",
+    r: "Pueden pre-inscribirse estudiantes de cualquier ingeniería de UTN Facultad Regional Córdoba desde 3.º año, y también quienes ya terminaron de cursar.",
+  },
+  {
     p: "¿Necesito hablar portugués?",
     r: "No se establece por el momento un requisito de idioma. Algunas actividades podrían desarrollarse en portugués, con el acompañamiento académico correspondiente según disponibilidad.",
   },
@@ -396,7 +400,10 @@ export default function Home() {
             <div className="participar__texto" data-reveal>
               <p className="eyebrow">¿Quiénes pueden participar?</p>
               <h2 id="titulo-participar">Si estás en la recta final de tu ingeniería, esta misión es para vos.</h2>
-              <p>La convocatoria está dirigida a estudiantes avanzados de todas las ingenierías de UTN Facultad Regional Córdoba:</p>
+              <p>
+                La convocatoria está dirigida a estudiantes avanzados de todas las ingenierías de UTN Facultad Regional
+                Córdoba. <strong>Pueden pre-inscribirse estudiantes desde 3.º año.</strong>
+              </p>
               <ul className="chips" aria-label="Carreras">
                 {carreras.map((x) => (
                   <li key={x}>{x}</li>

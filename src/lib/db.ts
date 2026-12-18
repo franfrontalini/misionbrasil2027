@@ -75,7 +75,7 @@ export async function diagnosticoHoja(): Promise<string | null> {
     legajo: "DIAG",
     telefono: "0000000000",
     carrera: "sistemas",
-    anio_cursada: "1",
+    anio_cursada: "3",
     consentimiento_datos: false,
   };
   try {
@@ -101,7 +101,7 @@ async function versionDelScript(): Promise<"actual" | "anterior" | "desconocida"
     body: JSON.stringify({
       secret: cfg.secret,
       accion: "registrar",
-      datos: { nombre: "D", apellido: "D", email: "diagnostico@example.com", legajo: "DIAG", telefono: "0000000000", carrera: "sistemas", anio_cursada: "1", consentimiento_datos: false },
+      datos: { nombre: "D", apellido: "D", email: "diagnostico@example.com", legajo: "DIAG", telefono: "0000000000", carrera: "sistemas", anio_cursada: "3", consentimiento_datos: false },
     }),
     redirect: "follow",
     cache: "no-store",
